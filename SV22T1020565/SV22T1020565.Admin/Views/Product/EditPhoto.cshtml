@@ -1,0 +1,103 @@
+﻿@model SV22T1020565.Models.Catalog.ProductPhoto
+@{
+    bool isEdit = Model.PhotoID > 0;
+    ViewBag.Title = isEdit ? "Chỉnh sửa ảnh" : "Thêm ảnh cho mặt hàng";
+}
+
+<div class="container-fluid pt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card shadow-sm border-0" style="border-radius: 12px;">
+                <div class="card-header bg-white py-3 border-bottom">
+                    @* Logo và Tiêu đề ép màu đen *@
+                    <h5 class="mb-0 fw-bold text-dark">
+                        <i class="bi bi-pencil-square me-2 text-dark"></i>
+                        @ViewBag.Title
+                    </h5>
+                    <small class="text-muted">Mặt hàng: <strong class="text-dark">@ViewBag.ProductName</strong></small>
+                </div>
+                <div class="card-body p-4">
+                    <form id="formEdit" action="~/Product/SavePhoto" method="post" enctype="multipart/form-data">
+                        <input type="hidden" asp-for="PhotoID" />
+                        <input type="hidden" asp-for="ProductID" />
+                        <input type="hidden" asp-for="Photo" id="PhotoData" />
+
+                        <div class="row">
+                            @* Cột bên trái: Xem trước ảnh *@
+                            <div class="col-md-5 text-center border-end">
+                                <label class="form-label fw-bold text-dark d-block">Xem trước:</label>
+                                @{
+                                    string photoSrc = string.IsNullOrEmpty(Model.Photo)
+                                    ? Url.Content("~/images/products/nophoto.png")
+                                    : Url.Content($"~/images/products/{Model.Photo}");
+                                }
+                                <img id="imgPreview" src="@photoSrc" class="img-thumbnail shadow-sm mb-3"
+                                     style="max-height:250px; width:100%; object-fit:contain; background:#f8f9fa;">
+
+                                <div class="form-check form-switch d-inline-block">
+                                    <input class="form-check-input" type="checkbox" asp-for="IsHidden" id="IsHidden">
+                                    <label class="form-check-label text-dark small fw-bold" for="IsHidden">Tạm ẩn ảnh này</label>
+                                </div>
+                            </div>
+
+                            @* Cột bên phải: Các trường nhập liệu *@
+                            <div class="col-md-7 ps-md-4">
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold small text-dark">Chọn file ảnh:</label>
+                                    <input type="file" name="uploadPhoto" class="form-control" accept="image/*" onchange="previewImage(this)">
+                                    <div class="form-text text-warning small italic">Hỗ trợ: JPG, PNG, WEBP.</div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold small text-dark">Mô tả ảnh:</label>
+                                    <input type="text" asp-for="Description" class="form-control" placeholder="Ví dụ: Mặt sau, Cạnh bên...">
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold small text-dark">Thứ tự hiển thị:</label>
+                                    <input type="number" asp-for="DisplayOrder" class="form-control w-50" min="1">
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="mt-4">
+                        <div class="d-flex justify-content-end gap-2">
+                            <button type="submit" class="btn btn-primary px-4">
+                                <i class="bi bi-cloud-arrow-up me-1"></i> Cập nhật ảnh
+                            </button>
+                            <a href="~/Product/Edit/@Model.ProductID#photos" class="btn btn-outline-secondary px-4">Hủy bỏ</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function previewImage(input) {
+        if (input.files && input.files[0]) {
+            var reader = new FileReader();
+            reader.onload = function (e) {
+                document.getElementById('imgPreview').src = e.target.result;
+            }
+            reader.readAsDataURL(input.files[0]);
+            document.getElementById('PhotoData').value = "";
+        }
+    }
+</script>
+
+<style>
+    .text-dark {
+        color: #000 !important;
+    }
+
+    .italic {
+        font-style: italic;
+    }
+
+    .text-warning {
+        color: #856404 !important;
+    }
+    /* Màu vàng đậm để dễ đọc */
+</style>

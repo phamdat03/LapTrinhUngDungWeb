@@ -1,0 +1,94 @@
+﻿@model SV22T1020565.Models.Catalog.ProductAttribute
+@{
+    bool isEdit = Model.AttributeID > 0;
+    ViewBag.Title = isEdit ? "Chỉnh sửa thuộc tính" : "Thêm thuộc tính mặt hàng";
+}
+
+<div class="container-fluid pt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-sm border-0 card-outline card-success" style="border-top: 3px solid #198754; border-radius: 12px;">
+                <div class="card-header bg-white py-3 border-bottom">
+                    <h5 class="mb-0 fw-bold text-dark">
+                        <i class="bi bi-tag-fill me-2"></i>
+                        @ViewBag.Title
+                    </h5>
+                    <small class="text-muted">Mặt hàng: <strong class="text-dark">@ViewBag.ProductName</strong></small>
+                </div>
+
+                <div class="card-body p-4">
+                    <form action="~/Product/SaveAttribute" method="post" id="formEdit">
+                        @* Các trường ẩn quan trọng *@
+                        <input type="hidden" name="AttributeID" value="@Model.AttributeID" />
+                        <input type="hidden" name="ProductID" value="@Model.ProductID" />
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small text-dark">Tên thuộc tính:</label>
+                            <input type="text" name="AttributeName" class="form-control"
+                                   placeholder="Ví dụ: RAM, CPU, Chất liệu..."
+                                   value="@Model.AttributeName" required autofocus>
+                            <div class="form-text text-warning fw-medium small italic">
+                                <i class="bi bi-info-circle me-1"></i>Nhập tên của thông số kỹ thuật hoặc đặc điểm.
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small text-dark">Giá trị thuộc tính:</label>
+                            <textarea name="AttributeValue" class="form-control" rows="3"
+                                      placeholder="Ví dụ: 16GB, Intel Core i7..." required>@Model.AttributeValue</textarea>
+                            @* Gợi ý màu vàng (text-warning) *@
+                            <div class="form-text text-warning fw-medium small italic">
+                                <i class="bi bi-info-circle me-1"></i>Nhập nội dung chi tiết cho thuộc tính trên.
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small text-dark">Thứ tự hiển thị:</label>
+                            <input type="number" name="DisplayOrder" class="form-control w-50"
+                                   value="@Model.DisplayOrder" min="1">
+                        </div>
+
+                        <hr class="mt-4 opacity-50">
+
+                        <div class="d-flex justify-content-end gap-2">
+                            @* Nút Lưu luôn là màu Primary (Xanh dương) *@
+                            <button type="submit" class="btn btn-primary px-4 shadow-sm">
+                                <i class="bi bi-save me-1"></i> Lưu thuộc tính
+                            </button>
+
+                            <a href="~/Product/Edit/@Model.ProductID#attributes" class="btn btn-outline-secondary px-4">
+                                Hủy bỏ
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            @* Phần gợi ý phía dưới card *@
+            <div class="alert alert-light mt-3 small border-0 shadow-sm text-dark">
+                <i class="bi bi-lightbulb text-warning me-2"></i>
+                <strong>Mẹo:</strong> Thứ tự hiển thị càng nhỏ sẽ được ưu tiên xếp lên đầu bảng thông số.
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .italic {
+        font-style: italic;
+    }
+
+    .form-label {
+        color: #333;
+    }
+
+    /* Hiệu ứng khi focus ô nhập liệu */
+    .form-control:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+    }
+
+    .text-warning {
+        color: #856404 !important; 
+    }
+</style>

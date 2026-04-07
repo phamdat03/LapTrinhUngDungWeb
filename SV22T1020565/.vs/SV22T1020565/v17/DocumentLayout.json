@@ -1,0 +1,139 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\SV22T1020565\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{9B898743-AC13-4A92-9296-5C95ED7BF602}|SV22T1020565.Admin\\SV22T1020565.Admin.csproj|d:\\sv22t1020565\\sv22t1020565.admin\\views\\product\\editphoto.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9B898743-AC13-4A92-9296-5C95ED7BF602}|SV22T1020565.Admin\\SV22T1020565.Admin.csproj|solutionrelative:sv22t1020565.admin\\views\\product\\editphoto.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9B898743-AC13-4A92-9296-5C95ED7BF602}|SV22T1020565.Admin\\SV22T1020565.Admin.csproj|d:\\sv22t1020565\\sv22t1020565.admin\\views\\product\\createattributes.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9B898743-AC13-4A92-9296-5C95ED7BF602}|SV22T1020565.Admin\\SV22T1020565.Admin.csproj|solutionrelative:sv22t1020565.admin\\views\\product\\createattributes.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9B898743-AC13-4A92-9296-5C95ED7BF602}|SV22T1020565.Admin\\SV22T1020565.Admin.csproj|d:\\sv22t1020565\\sv22t1020565.admin\\views\\product\\editattribute.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9B898743-AC13-4A92-9296-5C95ED7BF602}|SV22T1020565.Admin\\SV22T1020565.Admin.csproj|solutionrelative:sv22t1020565.admin\\views\\product\\editattribute.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9B898743-AC13-4A92-9296-5C95ED7BF602}|SV22T1020565.Admin\\SV22T1020565.Admin.csproj|d:\\sv22t1020565\\sv22t1020565.admin\\views\\product\\createphoto.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9B898743-AC13-4A92-9296-5C95ED7BF602}|SV22T1020565.Admin\\SV22T1020565.Admin.csproj|solutionrelative:sv22t1020565.admin\\views\\product\\createphoto.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9B898743-AC13-4A92-9296-5C95ED7BF602}|SV22T1020565.Admin\\SV22T1020565.Admin.csproj|d:\\sv22t1020565\\sv22t1020565.admin\\views\\product\\listphotos.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9B898743-AC13-4A92-9296-5C95ED7BF602}|SV22T1020565.Admin\\SV22T1020565.Admin.csproj|solutionrelative:sv22t1020565.admin\\views\\product\\listphotos.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9B898743-AC13-4A92-9296-5C95ED7BF602}|SV22T1020565.Admin\\SV22T1020565.Admin.csproj|d:\\sv22t1020565\\sv22t1020565.admin\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9B898743-AC13-4A92-9296-5C95ED7BF602}|SV22T1020565.Admin\\SV22T1020565.Admin.csproj|solutionrelative:sv22t1020565.admin\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9B898743-AC13-4A92-9296-5C95ED7BF602}|SV22T1020565.Admin\\SV22T1020565.Admin.csproj|d:\\sv22t1020565\\sv22t1020565.admin\\views\\product\\listattributes.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9B898743-AC13-4A92-9296-5C95ED7BF602}|SV22T1020565.Admin\\SV22T1020565.Admin.csproj|solutionrelative:sv22t1020565.admin\\views\\product\\listattributes.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "EditAttribute.cshtml",
+              "DocumentMoniker": "D:\\SV22T1020565\\SV22T1020565.Admin\\Views\\Product\\EditAttribute.cshtml",
+              "RelativeDocumentMoniker": "SV22T1020565.Admin\\Views\\Product\\EditAttribute.cshtml",
+              "ToolTip": "D:\\SV22T1020565\\SV22T1020565.Admin\\Views\\Product\\EditAttribute.cshtml",
+              "RelativeToolTip": "SV22T1020565.Admin\\Views\\Product\\EditAttribute.cshtml",
+              "ViewState": "AgIAABYAAAAAAAAAAAAAABYAAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-07T10:40:40.983Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "EditPhoto.cshtml",
+              "DocumentMoniker": "D:\\SV22T1020565\\SV22T1020565.Admin\\Views\\Product\\EditPhoto.cshtml",
+              "RelativeDocumentMoniker": "SV22T1020565.Admin\\Views\\Product\\EditPhoto.cshtml",
+              "ToolTip": "D:\\SV22T1020565\\SV22T1020565.Admin\\Views\\Product\\EditPhoto.cshtml",
+              "RelativeToolTip": "SV22T1020565.Admin\\Views\\Product\\EditPhoto.cshtml",
+              "ViewState": "AgIAADUAAAAAAAAAAAAUwGYAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-07T10:30:09.325Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ListAttributes.cshtml",
+              "DocumentMoniker": "D:\\SV22T1020565\\SV22T1020565.Admin\\Views\\Product\\ListAttributes.cshtml",
+              "RelativeDocumentMoniker": "SV22T1020565.Admin\\Views\\Product\\ListAttributes.cshtml",
+              "ToolTip": "D:\\SV22T1020565\\SV22T1020565.Admin\\Views\\Product\\ListAttributes.cshtml",
+              "RelativeToolTip": "SV22T1020565.Admin\\Views\\Product\\ListAttributes.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-07T09:48:59.96Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ListPhotos.cshtml",
+              "DocumentMoniker": "D:\\SV22T1020565\\SV22T1020565.Admin\\Views\\Product\\ListPhotos.cshtml",
+              "RelativeDocumentMoniker": "SV22T1020565.Admin\\Views\\Product\\ListPhotos.cshtml",
+              "ToolTip": "D:\\SV22T1020565\\SV22T1020565.Admin\\Views\\Product\\ListPhotos.cshtml",
+              "RelativeToolTip": "SV22T1020565.Admin\\Views\\Product\\ListPhotos.cshtml",
+              "ViewState": "AgIAAD4AAAAAAAAAAAAUwGYAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-07T09:42:35.317Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "CreatePhoto.cshtml",
+              "DocumentMoniker": "D:\\SV22T1020565\\SV22T1020565.Admin\\Views\\Product\\CreatePhoto.cshtml",
+              "RelativeDocumentMoniker": "SV22T1020565.Admin\\Views\\Product\\CreatePhoto.cshtml",
+              "ToolTip": "D:\\SV22T1020565\\SV22T1020565.Admin\\Views\\Product\\CreatePhoto.cshtml",
+              "RelativeToolTip": "SV22T1020565.Admin\\Views\\Product\\CreatePhoto.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFAAAABDAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-07T09:41:40.966Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "CreateAttributes.cshtml",
+              "DocumentMoniker": "D:\\SV22T1020565\\SV22T1020565.Admin\\Views\\Product\\CreateAttributes.cshtml",
+              "RelativeDocumentMoniker": "SV22T1020565.Admin\\Views\\Product\\CreateAttributes.cshtml",
+              "ToolTip": "D:\\SV22T1020565\\SV22T1020565.Admin\\Views\\Product\\CreateAttributes.cshtml",
+              "RelativeToolTip": "SV22T1020565.Admin\\Views\\Product\\CreateAttributes.cshtml",
+              "ViewState": "AgIAADkAAAAAAAAAAAAAAFkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-07T09:41:19.318Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ProductController.cs",
+              "DocumentMoniker": "D:\\SV22T1020565\\SV22T1020565.Admin\\Controllers\\ProductController.cs",
+              "RelativeDocumentMoniker": "SV22T1020565.Admin\\Controllers\\ProductController.cs",
+              "ToolTip": "D:\\SV22T1020565\\SV22T1020565.Admin\\Controllers\\ProductController.cs",
+              "RelativeToolTip": "SV22T1020565.Admin\\Controllers\\ProductController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADcAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-07T08:45:20.111Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

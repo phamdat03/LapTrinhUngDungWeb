@@ -1,0 +1,15 @@
+D:\SV22T1020565\SV22T1020565.DataLayers\bin\Debug\net8.0\SV22T1020565.DataLayers.deps.json
+D:\SV22T1020565\SV22T1020565.DataLayers\bin\Debug\net8.0\SV22T1020565.DataLayers.dll
+D:\SV22T1020565\SV22T1020565.DataLayers\bin\Debug\net8.0\SV22T1020565.DataLayers.pdb
+D:\SV22T1020565\SV22T1020565.DataLayers\bin\Debug\net8.0\SV22T1020565.Models.dll
+D:\SV22T1020565\SV22T1020565.DataLayers\bin\Debug\net8.0\SV22T1020565.Models.pdb
+D:\SV22T1020565\SV22T1020565.DataLayers\obj\Debug\net8.0\SV22T1020565.DataLayers.csproj.AssemblyReference.cache
+D:\SV22T1020565\SV22T1020565.DataLayers\obj\Debug\net8.0\SV22T1020565.DataLayers.GeneratedMSBuildEditorConfig.editorconfig
+D:\SV22T1020565\SV22T1020565.DataLayers\obj\Debug\net8.0\SV22T1020565.DataLayers.AssemblyInfoInputs.cache
+D:\SV22T1020565\SV22T1020565.DataLayers\obj\Debug\net8.0\SV22T1020565.DataLayers.AssemblyInfo.cs
+D:\SV22T1020565\SV22T1020565.DataLayers\obj\Debug\net8.0\SV22T1020565.DataLayers.csproj.CoreCompileInputs.cache
+D:\SV22T1020565\SV22T1020565.DataLayers\obj\Debug\net8.0\SV22T102.F0D027ED.Up2Date
+D:\SV22T1020565\SV22T1020565.DataLayers\obj\Debug\net8.0\SV22T1020565.DataLayers.dll
+D:\SV22T1020565\SV22T1020565.DataLayers\obj\Debug\net8.0\refint\SV22T1020565.DataLayers.dll
+D:\SV22T1020565\SV22T1020565.DataLayers\obj\Debug\net8.0\SV22T1020565.DataLayers.pdb
+D:\SV22T1020565\SV22T1020565.DataLayers\obj\Debug\net8.0\ref\SV22T1020565.DataLayers.dll

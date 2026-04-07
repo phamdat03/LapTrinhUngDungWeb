@@ -1,0 +1,144 @@
+﻿@model IEnumerable<OrderDetailViewInfo>
+@{
+    ViewData["Title"] = "Xác nhận đặt hàng";
+    decimal total = 0;
+}
+
+<div class="content-wrapper" style="padding-top: 20px; background-color: #f4f6f9;">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12 mb-3">
+                <h3 class="text-success"><i class="bi bi-shield-check"></i> XÁC NHẬN ĐƠN HÀNG</h3>
+                <hr />
+            </div>
+        </div>
+
+        @if (Model != null && Model.Any())
+        {
+            <form id="frmCheckout">
+                <div class="row">
+                    <div class="col-lg-7 col-md-7 col-sm-12">
+                        <div class="card card-success card-outline shadow-sm">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0 fw-bold">Thông tin giao hàng</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-group mb-3">
+                                    <label class="fw-bold">Tỉnh / Thành phố <span class="text-danger">*</span></label>
+                                    @* Sử dụng SelectListHelper để lấy danh sách tỉnh thành.
+                                       Lưu ý: name="province" phải khớp với tham số trong Controller của bạn.
+                                    *@
+                                    <select class="form-control select2"
+                                            name="province"
+                                            asp-items="@(await SelectListHelper.Provinces())"
+                                            required>
+                                        <option value="">-- Chọn Tỉnh/Thành --</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group mb-3">
+                                    <label class="fw-bold">Địa chỉ chi tiết <span class="text-danger">*</span></label>
+                                    <input type="text" name="address" class="form-control"
+                                           placeholder="Số nhà, tên đường, xã/phường..." required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="fw-bold">Ghi chú đơn hàng</label>
+                                    <textarea class="form-control" name="note" rows="3"
+                                          placeholder="Ghi chú về thời gian hoặc chỉ dẫn giao hàng..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5 col-md-5 col-sm-12">
+                        <div class="card card-success card-outline shadow-sm">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0 fw-bold">Đơn hàng của bạn</h5>
+                            </div>
+                            <div class="card-body p-0">
+                                <table class="table table-hover align-middle mb-0">
+                                    <tbody>
+                                        @foreach (var item in Model)
+                                        {
+                                            total += item.TotalPrice;
+                                            <tr>
+                                                <td style="width: 70px; padding: 10px;">
+                                                    <img src="/images/products/@item.Photo"
+                                                         style="width: 60px; height: 60px; object-fit: cover; border-radius: 4px; border: 1px solid #eee;"
+                                                         onerror="this.src='/images/products/nophoto.png'" />
+                                                </td>
+                                                <td>
+                                                    <span class="d-block fw-bold text-dark">@item.ProductName</span>
+                                                    <small class="text-muted">@item.Quantity x @item.SalePrice.ToString("N0") đ</small>
+                                                </td>
+                                                <td class="text-end fw-bold">@item.TotalPrice.ToString("N0") đ</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="card-footer bg-white border-top-0">
+                                <div class="d-flex justify-content-between mb-3 pt-2">
+                                    <span class="h5 fw-bold text-uppercase">Tổng thanh toán:</span>
+                                    <span class="h4 fw-bold text-danger">@total.ToString("N0") VNĐ</span>
+                                </div>
+
+                                <button type="submit" class="btn btn-success btn-lg w-100 py-3 shadow">
+                                    <i class="bi bi-bag-check-fill"></i> XÁC NHẬN ĐẶT HÀNG
+                                </button>
+
+                                <a href="~/Order/ShowCart" class="btn btn-link w-100 text-muted mt-2 text-decoration-none">
+                                    <i class="bi bi-arrow-left"></i> Quay lại giỏ hàng
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        }
+        else
+        {
+            <div class="alert alert-warning text-center shadow-sm">
+                <i class="bi bi-cart-x fs-1 d-block mb-2"></i>
+                <p class="mb-0">Giỏ hàng của bạn đang trống.</p>
+                <a href="~/Home" class="btn btn-warning mt-3">Quay lại mua sắm</a>
+            </div>
+        }
+    </div>
+</div>
+
+@section scripts {
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('.select2').select2({
+                width: '100%',
+                placeholder: "-- Chọn Tỉnh/Thành --"
+            });
+
+            $("#frmCheckout").submit(function (e) {
+                e.preventDefault();
+                var formData = $(this).serialize();
+
+                $.ajax({
+                    url: '@Url.Action("CreateOrder", "Order")',
+                    type: 'POST',
+                    data: formData,
+                    success: function (res) {
+                        if (res.code == 1) {
+                            alert(res.message);
+                            window.location.href = '@Url.Action("Index", "Order")';
+                        } else {
+                            alert(res.message);
+                        }
+                    },
+                    error: function () {
+                        alert("Lỗi kết nối hệ thống.");
+                    }
+                });
+            });
+        });
+    </script>
+}

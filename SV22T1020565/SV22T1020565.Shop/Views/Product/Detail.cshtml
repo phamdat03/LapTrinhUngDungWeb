@@ -1,0 +1,273 @@
+﻿@model ProductDetailResult
+@{
+    ViewData["Title"] = Model.Product.ProductName;
+    var mainPhotoPath = string.IsNullOrEmpty(Model.Product.Photo) ? "demo.png" : Model.Product.Photo;
+}
+
+@section styles {
+    <link rel="stylesheet" href="~/css/jquery.desoslide.css" />
+    <link rel="stylesheet" type="text/css" href="~/css/animate.min.css">
+    <link href="~/css/scrolling-nav.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="~/css/jquery.rateyo.min.css">
+    <style>
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .thumb-img img {
+            width: 100px;
+            height: 80px;
+            object-fit: cover;
+            margin-bottom: 5px;
+            border: 1px solid #ddd;
+            cursor: pointer;
+        }
+
+        #slideshow img {
+            width: 100%;
+            height: 450px;
+            object-fit: contain;
+            background-color: #f9f9f9;
+        }
+
+        .desoslide-wrapper {
+            min-height: 450px;
+            background: #f9f9f9;
+        }
+        /* Style cho badge giỏ hàng */
+        #cart-count-header {
+            background-color: #ff4d4d;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+    </style>
+}
+
+<div class="content">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                <div class="box">
+                    <div class="box-body">
+                        <div class="row">
+                            @* 1. DANH SÁCH ẢNH NHỎ *@
+                            <div class="col-lg-2 col-md-2 col-sm-2 col-xs-12">
+                                <ul id="demo1_thumbs" class="slideshow_thumbs hide-scrollbar" style="height: 450px; overflow-y: auto; list-style: none; padding: 0;">
+                                    <li>
+                                        <a href="~/images/products/@mainPhotoPath">
+                                            <div class="thumb-img">
+                                                <img src="~/images/products/@mainPhotoPath" alt="Main" onerror="this.src='/images/products/demo.png';">
+                                            </div>
+                                        </a>
+                                    </li>
+                                    @if (Model.Photos != null)
+                                    {
+                                        foreach (var photo in Model.Photos)
+                                        {
+                                            var subPhoto = string.IsNullOrEmpty(photo.Photo) ? "demo.png" : photo.Photo;
+                                            <li>
+                                                <a href="/images/products/@subPhoto">
+                                                    <div class="thumb-img">
+                                                        <img src="~/images/products/@subPhoto" alt="Sub" onerror="this.src='/images/products/demo.png';">
+                                                    </div>
+                                                </a>
+                                            </li>
+                                        }
+                                    }
+                                </ul>
+                            </div>
+
+                            @* 2. ẢNH LỚN *@
+                            <div class="col-lg-5 col-md-5 col-sm-5 col-xs-12">
+                                <div id="slideshow" class="desoslide-wrapper">
+                                    <img src="~/images/products/@mainPhotoPath" class="img-responsive" onerror="this.src='/images/products/demo.png';">
+                                </div>
+                            </div>
+
+                            @* 3. CHI TIẾT & ĐẶT HÀNG *@
+                            <div class="col-lg-5 col-md-5 col-sm-5 col-xs-12">
+                                <div class="product-single">
+                                    @* QUAN TRỌNG: Đổi action sang /Order/AddCartItem để dùng chung Logic với trang chủ *@
+                                    <form id="formAddToCart" action="/Order/AddCartItem" method="post">
+                                        <input type="hidden" name="productId" value="@Model.Product.ProductID" />
+
+                                        <h1 style="font-size: 28px; font-weight: bold;">@Model.Product.ProductName</h1>
+                                        <div class="product-rating" id="rateYo" style="margin-bottom: 15px;"></div>
+                                        <p class="product-price" style="font-size: 32px; color: #d9534f; font-weight: bold;">
+                                            @string.Format("{0:N0}", Model.Product.Price) đ
+                                        </p>
+
+                                        <div class="product-description" style="margin: 20px 0;">
+                                            <h4 class="product-small-title">Mô tả sản phẩm:</h4>
+                                            <p>@Model.Product.ProductDescription</p>
+                                        </div>
+
+                                        <div class="product-quantity">
+                                            <h5>Số lượng:</h5>
+                                            <div class="quantity mb20">
+                                                <input type="number" class="input-text qty text" name="quantity" value="1" min="1" max="100" style="width: 60px; height: 35px; text-align: center;">
+                                                <span style="margin-left: 10px;">@Model.Product.Unit</span>
+                                            </div>
+                                        </div>
+
+                                        <button type="submit" class="btn btn-default btn-lg" style="background-color:#008001; color: white; border: none; padding: 10px 30px; margin-top: 10px;">
+                                            <i class="fa fa-shopping-cart"></i> THÊM VÀO GIỎ HÀNG
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* 4. THÔNG SỐ KỸ THUẬT *@
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                <div class="box" id="product">
+                    <div class="box-body">
+                        <h4 class="product-small-title" style="border-bottom: 2px solid #008001; display: inline-block; padding-bottom: 5px;">Thông số kỹ thuật</h4>
+                        <div class="row" style="margin-top: 20px;">
+                            <div class="col-md-6">
+                                <table class="table table-striped">
+                                    @foreach (var attr in Model.Attributes)
+                                    {
+                                        <tr>
+                                            <td style="font-weight: bold; width: 40%;">@attr.AttributeName</td>
+                                            <td>@attr.AttributeValue</td>
+                                        </tr>
+                                    }
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @* 5. SẢN PHẨM LIÊN QUAN *@
+        <div class="row">
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                <div class="box">
+                    <div class="box-head"><h3 class="head-title">Sản phẩm liên quan</h3></div>
+                    <div class="box-body">
+                        <div class="row">
+                            @foreach (var item in Model.DataRelate)
+                            {
+                                <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
+                                    <div class="product-block">
+                                        <div class="product-img">
+                                            <a href="~/Product/Detail/@item.ProductID">
+                                                <img src="/images/products/@(string.IsNullOrEmpty(item.Photo) ? "demo.png" : item.Photo)"
+                                                     style="width: 100%; height: 200px; object-fit: cover;"
+                                                     onerror="this.src='/images/products/demo.png';">
+                                            </a>
+                                        </div>
+                                        <div class="product-content">
+                                            <h5 style="min-height: 42px;"><a href="~/Product/Detail/@item.ProductID" class="product-title">@item.ProductName</a></h5>
+                                            <div class="product-meta">
+                                                <p class="product-price">@string.Format("{0:N0}", item.Price) đ</p>
+                                            </div>
+                                            <div class="shopping-btn">
+                                                @* Gọi hàm addToCart(id) giống trang danh sách *@
+                                                <button type="button" onclick="addToCart(@item.ProductID)" class="btn btn-default btn-sm" style="background-color:#008001; color: white; border:none;">
+                                                    Thêm <i class="fa fa-shopping-cart"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            // 1. Xử lý khi nhấn nút submit form chính (Form có input số lượng)
+            $("#formAddToCart").submit(function (e) {
+                e.preventDefault();
+                var $form = $(this);
+
+                $.ajax({
+                    url: $form.attr('action'),
+                    type: 'POST',
+                    data: $form.serialize(),
+                    success: function (res) {
+                        // Gọi hàm cập nhật UI dùng chung
+                        updateCartUI(res);
+                    },
+                    error: function () {
+                        alert("Không thể kết nối đến máy chủ.");
+                    }
+                });
+            });
+        });
+
+        // 2. Hàm dùng chung cho cả Form chính và Nút "Thêm" ở sản phẩm liên quan
+        function addToCart(id) {
+            $.ajax({
+                url: '/Order/AddCartItem',
+                type: 'POST',
+                data: { productId: id, quantity: 1 },
+                success: function (res) {
+                    updateCartUI(res);
+                },
+                error: function () {
+                    alert("Lỗi kết nối server khi thêm giỏ hàng.");
+                }
+            });
+        }
+
+        // 3. Hàm cốt lõi để cập nhật số lượng lên Logo Header
+               function updateCartUI(res) {
+            if (res.code == 1) {
+                alert(res.message);
+
+                // 1. Tìm thẻ badge
+                var headerBadge = $("#cart-count-header");
+
+                // 2. Nếu không tìm thấy thẻ (do giỏ hàng trước đó bằng 0 nên C# không render)
+                if (headerBadge.length === 0) {
+                    // Tìm icon giỏ hàng để chèn thẻ span vào sau nó
+                    var cartIcon = $(".fa-shopping-cart");
+                    if (cartIcon.length > 0) {
+                        // Tạo mới thẻ span với đầy đủ style giống hệt trong Header của bạn
+                        var newBadge = `
+                            <span id="cart-count-header" style="background-color: #ff4d4d; color: white; border-radius: 50%;
+                                  padding: 2px 6px; font-size: 11px; font-weight: bold;
+                                  position: absolute; top: 15px; right: -12px;
+                                  line-height: 1; border: 1px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.2);">
+                                ${res.cartCount}
+                            </span>`;
+                        cartIcon.after(newBadge);
+                    } else {
+                        // Nếu icon cũng không tìm thấy, reload trang là cách cuối cùng
+                        location.reload();
+                    }
+                } else {
+                    // 3. Nếu đã có thẻ rồi thì chỉ việc cập nhật số và hiển thị
+                    headerBadge.text(res.cartCount);
+                    headerBadge.show();
+                    headerBadge.css("display", "inline-block");
+
+                    // Hiệu ứng nháy nhẹ cho chuyên nghiệp
+                    headerBadge.fadeOut(100).fadeIn(100);
+                }
+            } else {
+                alert(res.message || "Có lỗi xảy ra");
+            }
+        }
+    </script>
+}

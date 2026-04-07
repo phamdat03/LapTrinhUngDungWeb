@@ -1,0 +1,160 @@
+﻿
+@model ProductSearchInput
+
+@{
+    ViewBag.Title = "Quản lý Mặt hàng";
+}
+
+@section PageToolBar {
+    <a href="~/Product/Create" class="btn btn-primary">
+        <i class="bi bi-plus-circle me-1"></i> Bổ sung
+    </a>
+}
+
+<div class="card mb-3">
+    <div class="card-body">
+        @* QUAN TRỌNG: data-target="searchResult" khớp với ID của thẻ div chứa danh sách.
+            Hàm paginationSearch trong site.js sẽ sử dụng thuộc tính này.
+        *@
+        <form id="formSearch"
+              action="@Url.Action("Search", "Product")"
+              method="get"
+              data-target="searchResult">
+
+            <div class="row g-2">
+                @* 1. Lọc theo Loại hàng sử dụng SelectListHelper *@
+                <div class="col-md-3">
+                    <label class="form-label fw-bold">Loại hàng</label>
+                    <select class="form-select" name="@nameof(Model.CategoryID)"
+                            asp-items="@(await SelectListHelper.Categories())">
+                    </select>
+                </div>
+
+                @* 2. Lọc theo Nhà cung cấp sử dụng SelectListHelper *@
+                <div class="col-md-3">
+                    <label class="form-label fw-bold">Nhà cung cấp</label>
+                    <select class="form-select" name="@nameof(Model.SupplierID)"
+                            asp-items="@(await SelectListHelper.Suppliers())">
+                    </select>
+                </div>
+
+                @* 3. Lọc theo Khoảng giá *@
+                <div class="col-md-3">
+                    <label class="form-label fw-bold">Khoảng giá</label>
+                    <div class="input-group">
+                        <input type="text" name="@nameof(Model.MinPrice)"
+                               value="@Model.MinPrice.ToString("N0")"
+                               class="form-control money-input text-end" placeholder="Từ" />
+                        <span class="input-group-text">-</span>
+                        <input type="text" name="@nameof(Model.MaxPrice)"
+                               value="@Model.MaxPrice.ToString("N0")"
+                               class="form-control money-input text-end" placeholder="Đến" />
+                    </div>
+                </div>
+
+                @* 4. Tìm kiếm theo tên *@
+                <div class="col-md-3">
+                    <label class="form-label fw-bold">Tên mặt hàng</label>
+                    <div class="input-group">
+                        <input type="text" name="@nameof(Model.SearchValue)"
+                               value="@Model.SearchValue" class="form-control"
+                               placeholder="Tên mặt hàng..." autofocus />
+                        <button type="submit" class="btn btn-info text-white">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            @* Duy trì PageSize hiện tại *@
+            <input type="hidden" name="@nameof(Model.PageSize)" value="@Model.PageSize" />
+        </form>
+    </div>
+</div>
+
+@* Nơi chứa kết quả trả về từ PartialView Search *@
+<div id="searchResult">
+    <div class="text-center p-4">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var formSearch = document.getElementById("formSearch");
+
+            // --- HÀM ĐỊNH DẠNG SỐ: Cho phép xóa sạch và không bị kẹt số 0 ---
+            function formatMoney(value) {
+                var cleanValue = value.replace(/\D/g, ""); // Chỉ lấy số
+                if (cleanValue === "") return ""; // Cho phép xóa trống hoàn toàn
+                
+                // Chuyển về số để tự động bỏ số 0 ở đầu (01.000 -> 1.000)
+                var num = parseInt(cleanValue, 10);
+                return new Intl.NumberFormat('en-US').format(num);
+            }
+
+            // --- HÀM XỬ LÝ NHẬP LIỆU: Giữ vị trí con trỏ chuột ---
+            function handleMoneyInput(e) {
+                var input = e.target;
+                var selectionStart = input.selectionStart;
+                var oldValue = input.value;
+                
+                var formattedValue = formatMoney(oldValue);
+
+                if (formattedValue !== oldValue) {
+                    input.value = formattedValue;
+                    // Tính toán độ lệch để đặt lại con trỏ (tránh nhảy trỏ về cuối)
+                    var diff = formattedValue.length - oldValue.length;
+                    input.setSelectionRange(selectionStart + diff, selectionStart + diff);
+                }
+            }
+
+            if (formSearch) {
+                // Xử lý Submit
+                formSearch.addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    doSearch(1);
+                });
+
+                // Định dạng lại các ô tiền khi load trang (từ Session)
+                formSearch.querySelectorAll('.money-input').forEach(function(input) {
+                    if (input.value) input.value = formatMoney(input.value);
+                });
+
+                // Load dữ liệu lần đầu
+                if (typeof paginationSearch === "function") {
+                    doSearch(@Model.Page);
+                }
+            }
+
+            // Lắng nghe sự kiện gõ phím
+            $(document).on("input", ".money-input", handleMoneyInput);
+        });
+
+        // --- HÀM TÌM KIẾM: Xử lý dấu phẩy trước khi gửi về Controller ---
+        function doSearch(page) {
+            var form = document.getElementById("formSearch");
+            if (form && typeof paginationSearch === "function") {
+                var moneyInputs = form.querySelectorAll('.money-input');
+                var originalValues = [];
+
+                // 1. Tạm thời xóa dấu phẩy để Server nhận kiểu decimal chuẩn
+                moneyInputs.forEach(function(input, index) {
+                    originalValues[index] = input.value;
+                    input.value = input.value.replace(/,/g, '');
+                });
+
+                // 2. Gọi hàm Ajax tìm kiếm
+                paginationSearch(null, form, page);
+
+                // 3. Trả lại dấu phẩy ngay lập tức để giao diện không bị giật
+                moneyInputs.forEach(function(input, index) {
+                    input.value = originalValues[index];
+                });
+            }
+        }
+    </script>
+}

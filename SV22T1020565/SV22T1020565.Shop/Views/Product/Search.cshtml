@@ -1,0 +1,168 @@
+﻿@{
+    Layout = null;
+}
+<div class="row">
+    @* SỬA TẠI ĐÂY: Thay Model.Data bằng Model.DataItems *@
+    @if (Model.DataItems == null || Model.DataItems.Count == 0)
+    {
+        <div class="col-sm-12 text-center">
+            <p class="alert alert-warning">Không tìm thấy sản phẩm nào phù hợp.</p>
+        </div>
+    }
+    else
+    {
+        @foreach (var item in Model.DataItems)
+        {
+            <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12 mb30">
+                <div class="product-block">
+                    <div class="product-img text-center">
+                        <a href="~/Product/Detail/@item.ProductID">
+                            @* Dùng @Url.Content để đảm bảo đường dẫn ảnh luôn đúng *@
+                            <img src="@Url.Content("~/images/products/" + (string.IsNullOrEmpty(item.Photo) ? "demo.png" : item.Photo))"
+                                 style="width: 200px; height: 200px; object-fit: cover;"
+                                 alt="@item.ProductName"
+                                 onerror="this.onerror=null; this.src='/images/products/demo.png';">
+                        </a>
+                    </div>
+
+                    <div class="product-content">
+                        <h5 style="min-height: 42px;">
+                            <a href="~/Product/Detail/@item.ProductID"
+                               class="product-title"
+                               style="display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; white-space: normal; -webkit-line-clamp: 2; max-height: 42px; min-height: 42px; line-height: 1.5em;">
+                                @item.ProductName
+                            </a>
+                        </h5>
+                        <div class="product-meta">
+                            <p class="product-price" style="color: #d9534f; font-weight: bold;">
+                                @item.Price.ToString("N0") đ
+                            </p>
+                        </div>
+                        <div class="text-center">
+                            @* Thay href bằng onclick để gọi hàm Ajax *@
+                            <button type="button"
+                                    onclick="addToCart(@item.ProductID)"
+                                    class="btn btn-default btn-sm"
+                                    style="background-color:#008001; color: white; border: none; width: 100%">
+                                Thêm vào <i class="fa fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+</div>
+
+@* Phần phân trang *@
+@if (Model.PageCount > 1)
+{
+    <div class="row text-center st-pagination">
+        <ul class="pagination">
+            <li class="@(Model.Page <= 1 ? "disabled" : "")">
+                <a href="javascript:;" onclick="@(Model.Page > 1 ? $"doSearch({Model.Page - 1})" : "")">
+                    <i class="fa fa-chevron-left"></i>
+                </a>
+            </li>
+
+            @{
+                int maxPagesToShow = 5;
+                int startPage = Math.Max(1, Model.Page - 2);
+                int endPage = Math.Min(Model.PageCount, startPage + maxPagesToShow - 1);
+                if (endPage - startPage < maxPagesToShow - 1)
+                    startPage = Math.Max(1, endPage - maxPagesToShow + 1);
+            }
+
+            @for (int p = startPage; p <= endPage; p++)
+            {
+                <li class="@(p == Model.Page ? "active" : "")">
+                    <a href="javascript:;" onclick="doSearch(@p)">@p</a>
+                </li>
+            }
+
+            <li class="@(Model.Page >= Model.PageCount ? "disabled" : "")">
+                <a href="javascript:;" onclick="@(Model.Page < Model.PageCount ? $"doSearch({Model.Page + 1})" : "")">
+                    <i class="fa fa-chevron-right"></i>
+                </a>
+            </li>
+        </ul>
+    </div>
+}
+
+@section scripts {
+    <script type="text/javascript" src="~/js/jquery.easing.min.js"></script>
+    <script type="text/javascript" src="~/js/jquery.rateyo.min.js"></script>
+    <script src="~/js/jquery.desoslide.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        $(document).ready(function () {
+            // 1. Khởi tạo Slideshow (Giữ nguyên)
+            if ($('#demo1_thumbs').length > 0) {
+                $('#demo1_thumbs').desoslide({
+                    main: {
+                        container: '#slideshow',
+                        cssClass: 'img-responsive'
+                    },
+                    caption: false
+                });
+            }
+
+            // 2. XỬ LÝ AJAX THÊM VÀO GIỎ HÀNG (FIX LỖI HIỆN JSON)
+            // Sử dụng $(document).on để bắt được cả các form trong "Sản phẩm liên quan"
+            $(document).on('submit', '#formAddToCart, .ajax-cart-form', function (e) {
+                e.preventDefault(); // QUAN TRỌNG: Dừng việc load lại trang ngay lập tức
+                e.stopImmediatePropagation();
+
+                var $form = $(this);
+                var url = $form.attr('action');
+                var formData = $form.serialize();
+
+                $.ajax({
+                    url: url,
+                    type: 'POST',
+                    data: formData,
+                    dataType: 'json', // Ép kiểu dữ liệu nhận về là JSON
+                    success: function (res) {
+                        if (res.code == 1) {
+                            // Cập nhật số lượng trên Header
+                            updateHeaderCart(res.cartCount);
+
+                            // Hiển thị thông báo SweetAlert2
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Thành công',
+                                text: res.message,
+                                showConfirmButton: false,
+                                timer: 2000,
+                                toast: true,
+                                position: 'top-end'
+                            });
+                        } else {
+                            Swal.fire('Thông báo', res.message || "Có lỗi xảy ra", 'error');
+                        }
+                    },
+                    error: function (xhr) {
+                        console.error("Lỗi kết nối: ", xhr.responseText);
+                        Swal.fire('Lỗi', 'Không thể kết nối đến máy chủ', 'error');
+                    }
+                });
+
+                return false; // Ngăn chặn tuyệt đối việc submit form truyền thống
+            });
+        });
+
+        // 3. Hàm cập nhật số lượng Header
+        function updateHeaderCart(count) {
+            var $badge = $("#cart-count-header");
+            if ($badge.length > 0) {
+                $badge.text(count);
+                if (parseInt(count) > 0) {
+                    $badge.fadeIn();
+                } else {
+                    $badge.hide();
+                }
+            }
+        }
+    </script>
+}

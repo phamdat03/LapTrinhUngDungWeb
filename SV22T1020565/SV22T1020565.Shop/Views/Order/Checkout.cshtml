@@ -1,0 +1,120 @@
+﻿@model IEnumerable<OrderDetailViewInfo>
+@{
+    ViewData["Title"] = "Xác nhận đặt hàng";
+    decimal total = 0;
+    var userData = User.GetUserData();
+
+    // Lấy danh sách tỉnh thành một lần ở đây để dùng cho gọn
+    var provinceList = await SelectListHelper.Provinces();
+}
+
+<div class="content-wrapper" style="padding-top: 20px; background-color: #f4f6f9;">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12 mb-3">
+                <h3 class="text-success"><i class="fa fa-check-square-o"></i> XÁC NHẬN ĐƠN HÀNG</h3>
+                <hr />
+            </div>
+        </div>
+
+        @if (Model != null && Model.Any())
+        {
+            <form id="frmCheckout">
+                <div class="row">
+                    <div class="col-lg-7">
+                        <div class="card card-success card-outline mb-3 shadow-sm">
+                            <div class="card-header"><h5 class="card-title m-0 fw-bold">Thông tin người đặt</h5></div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <label>Họ tên:</label>
+                                        @* Dùng ?. và ?? để tránh lỗi Null Reference *@
+                                        <input type="text" name="CustomerName" class="form-control" value="@(userData?.DisplayName ?? "")" readonly />
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <label>Email:</label>
+                                        <input type="text" class="form-control" value="@(userData?.UserName ?? "")" readonly />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card card-success card-outline shadow-sm">
+                            <div class="card-header"><h5 class="card-title m-0 fw-bold">Địa chỉ giao hàng</h5></div>
+                            <div class="card-body">
+                                <div class="form-group mb-3">
+                                    <label>Tỉnh/Thành phố <span class="text-danger">*</span></label>
+                                    <select class="form-control select2" name="deliveryProvince" required>
+                                        @foreach (var p in provinceList)
+                                        {
+                                            <option value="@p.Value">@p.Text</option>
+                                        }
+                                    </select>
+                                </div>
+
+                                <div class="form-group mb-3">
+                                    <label>Địa chỉ nhận hàng <span class="text-danger">*</span></label>
+                                    <input type="text" name="deliveryAddress" class="form-control" placeholder="Số nhà, tên đường..." required>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5">
+                        <div class="card card-success card-outline shadow-sm">
+                            <div class="card-header"><h5 class="card-title m-0 fw-bold">Đơn hàng của bạn</h5></div>
+                            <div class="card-body">
+                                <table class="table table-sm">
+                                    <tbody>
+                                        @foreach (var item in Model)
+                                        {
+                                            total += item?.TotalPrice ?? 0;
+                                            <tr>
+                                                <td>@(item?.ProductName ?? "Sản phẩm") <b>x @(item?.Quantity ?? 0)</b></td>
+                                                <td class="text-right">@(item?.TotalPrice.ToString("N0") ?? "0") đ</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                                <div style="border-top: 1px dashed #ccc; padding-top: 10px;" class="d-flex justify-content-between align-items-center">
+                                    <span class="h5 mb-0">Tổng cộng:</span>
+                                    <span class="h4 text-danger mb-0 fw-bold">@total.ToString("N0") đ</span>
+                                </div>
+                                <button type="submit" class="btn btn-success btn-lg btn-block mt-3 shadow">
+                                    <i class="fa fa-shopping-cart"></i> XÁC NHẬN ĐẶT HÀNG
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        }
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            $('#frmCheckout').submit(function (e) {
+                e.preventDefault(); // Ngăn trang web tải lại
+
+                var url = '@Url.Action("CreateOrder", "Order")';
+                var data = $(this).serialize(); // Lấy dữ liệu từ các ô input trong form
+
+                $.post(url, data, function (res) {
+                    if (res.code === 1) {
+                        // Hiển thị thông báo thành công
+                        alert(res.message);
+                        // Chuyển hướng về trang lịch sử đơn hàng hoặc trang chủ
+                        window.location.href = '@Url.Action("Index", "Order")';
+                    } else {
+                        // Hiển thị lỗi nếu có (ví dụ: thiếu địa chỉ)
+                        alert(res.message);
+                    }
+                }).fail(function () {
+                    alert("Có lỗi xảy ra trong quá trình đặt hàng. Vui lòng thử lại!");
+                });
+            });
+        });
+    </script>
+}

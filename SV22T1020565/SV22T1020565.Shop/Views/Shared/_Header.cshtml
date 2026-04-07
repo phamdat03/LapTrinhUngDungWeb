@@ -1,0 +1,86 @@
+﻿@using SV22T1020565.Shop
+@using SV22T1020565.Models.Sales
+@{
+    var cart = ApplicationContext.GetSessionData<List<OrderDetailViewInfo>>("ShoppingCart");
+    var userData = User.GetUserData();
+}
+
+<div class="navbar-custom-menu" style="padding: 0; background-color: #008001; position: relative; z-index: 9999; top: 0; width: 100%;">
+    <div class="container">
+        <div class="row" style="display: flex; align-items: center; flex-wrap: nowrap;">
+
+            @* 1. LOGO *@
+            <div class="col-lg-3 col-md-3 col-sm-3 col-xs-4">
+                <div style="margin-top: 10px; white-space: nowrap;">
+                    <a href="~/" style="text-decoration: none;">
+                        <h1 style="color: white; font-weight: 500; margin-bottom: 0; font-size: 24px;"><b>PTD </b> Shop</h1>
+                    </a>
+                </div>
+            </div>
+
+            @* 2. NAVIGATIONS *@
+            <div class="col-lg-6 col-md-6 col-sm-6 hidden-xs" id="navigation">
+                <ul style="margin-top: 4px; display: flex; list-style: none; gap: 20px; padding: 0; margin-bottom: 0; white-space: nowrap;">
+                    <li class="active"><a href="~/" style="color: white; text-decoration: none;">Trang chủ</a></li>
+                    <li><a href="~/Product" style="color: white; text-decoration: none;">Sản phẩm</a></li>
+                    <li><a href="~/About" style="color: white; text-decoration: none;">Về chúng tôi</a></li>
+                    <li><a href="~/Contact" style="color: white; text-decoration: none;">Liên hệ</a></li>
+                </ul>
+            </div>
+
+            @* 3. TÀI KHOẢN & GIỎ HÀNG *@
+            <div class="col-lg-3 col-md-3 col-sm-3 col-xs-8">
+                <div class="navbar-custom-menu">
+                    <ul style="height: 100%; line-height: 63px; color: white; display: flex; justify-content: flex-end; align-items: center; gap: 15px; list-style: none; margin: 0; padding: 0; white-space: nowrap;">
+
+                        @* GIỎ HÀNG - Sửa phần này để số lượng dễ nhìn hơn *@
+                        <li style="display: flex; align-items: center;">
+                            <a href="~/Order/ShowCart" style="position: relative; display: inline-block; padding: 5px;">
+                                <i style="color: white; font-size: 20px;" class="fa fa-shopping-cart"></i>
+
+                                @* Luôn luôn render thẻ span nhưng ẩn đi nếu count = 0 *@
+                                @{
+                                    var count = cart?.Sum(x => x.Quantity) ?? 0;
+                                }
+                                <span id="cart-count-header"
+                                      style="background-color: #ff4d4d; color: white; border-radius: 50%;
+                 padding: 2px 6px; font-size: 11px; font-weight: bold;
+                 position: absolute; top: 15px; right: -12px;
+                 line-height: 1; border: 1px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+                 display: @(count > 0 ? "inline-block" : "none")">
+                                    @count
+                                </span>
+                            </a>
+                        </li>
+
+                        <li class="hidden-xs" style="opacity: 0.5;">|</li>
+
+                        @if (userData == null)
+                        {
+                            <li><a href="~/Account/Login" style="color: white; text-decoration: none;">Đăng nhập</a></li>
+                            <li class="hidden-xs" style="opacity: 0.5;">|</li>
+                            <li><a href="~/Account/Register" style="color: white; text-decoration: none;">Đăng ký</a></li>
+                        }
+                        else
+                        {
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown" style="display: flex; align-items: center;">
+                                    <img style="width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid white;" src="~/images/employees/noPhoto.jpg" alt="User">
+                                    <i class="fa fa-caret-down" style="margin-left: 5px;"></i>
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-right">
+                                    <li><a href="~/Account/Profile">Thông tin cá nhân</a></li>
+                                    <li><a href="~/Order">Đơn hàng của tôi</a></li>
+                                    <li><a href="~/Account/ChangePassword">Đổi mật khẩu</a></li>
+                                    <li class="divider"></li>
+                                    <li><a href="~/Account/Logout" onclick="return confirm('Xác nhận đăng xuất!')">Đăng xuất</a></li>
+                                </ul>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

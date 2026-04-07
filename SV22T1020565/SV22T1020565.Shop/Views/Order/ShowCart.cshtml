@@ -1,0 +1,205 @@
+﻿@model IEnumerable<OrderDetailViewInfo>
+@{
+    ViewData["Title"] = "Giỏ hàng";
+    decimal total = 0;
+    string productPhotoPath = Url.Content("~/images/products");
+}
+
+<div class="space-medium">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 col-md-8 col-sm-8 col-xs-12">
+                <div class="box">
+                    <div class="box-head" style="display: flex; justify-content: space-between; align-items: center; padding: 15px; background-color: #f9f9f9; border: 1px solid #dee2e6; border-bottom: none; border-radius: 4px 4px 0 0;">
+                        @* Tiêu đề bên trái - Đã khử margin thừa để không bị lệch *@
+                        <h3 class="head-title" >
+                            Giỏ hàng của tôi
+                        </h3>
+
+                        <a class="btn btn-sm btn-danger d-flex align-items-center"
+                           href="javascript:void(0);"
+                           onclick="handleClearCart(@(Model?.Count() ?? 0))"
+                           style="white-space: nowrap; padding: 6px 12px; font-weight: 500;">
+                            <i class="bi bi-trash" style="margin-right: 5px;"></i> Xóa giỏ hàng
+                        </a>
+                    </div>
+                    <div class="box-body">
+                        <div class="table-responsive">
+                            <div class="cart">
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>Sản phẩm</th>
+                                            <th>Giá</th>
+                                            <th>Số lượng</th>
+                                            <th>Tổng tiền</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @if (Model != null && Model.Any())
+                                        {
+                                            @foreach (var item in Model)
+                                            {
+                                                total += item.TotalPrice;
+                                                <tr>
+                                                    <td style="vertical-align: middle;">
+                                                        <div style="display: flex; align-items: center; gap: 10px;">
+                                                            @* Khối ảnh - Giữ cố định kích thước *@
+                                                            <a href="~/Product/Detail/@item.ProductID" style="flex-shrink: 0;">
+                                                                <img src="@productPhotoPath/@(string.IsNullOrEmpty(item.Photo) ? "demo.png" : item.Photo)"
+                                                                     style="width: 50px; height: 50px; object-fit: cover; border: 1px solid #ddd;"
+                                                                     alt="@item.ProductName"
+                                                                     onerror="this.onerror=null;this.src='/images/products/demo.png';">
+                                                            </a>
+
+                                                            @* Khối tên sản phẩm *@
+                                                            <div style="flex-grow: 1; word-break: break-word;">
+                                                                <a href="~/Product/Detail/@item.ProductID" style="color: #333; font-weight: 500; text-decoration: none;">
+                                                                    @item.ProductName
+                                                                </a>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td>@item.SalePrice.ToString("N0")</td>
+                                                    <td>
+                                                        <div class="quantity">
+                                                            <input type="number" value="@item.Quantity"
+                                                                   class="input-text qty text" min="1"
+                                                                   onchange="updateCartItem(@item.ProductID, this.value)"
+                                                                   style="width: 60px; text-align: center;">
+                                                        </div>
+                                                    </td>
+                                                    <td class="text-right">
+                                                        <span id="total-@item.ProductID">@item.TotalPrice.ToString("N0")</span> đ
+                                                    </td>
+                                                    <td>
+                                                        <a href="javascript:;" onclick="deleteCartItem(@item.ProductID, '@item.ProductName')" class="text-danger">
+                                                            <i class="fa fa-times-circle-o"></i>
+                                                        </a>
+                                                    </td>
+                                                </tr>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <tr>
+                                                <td colspan="5" class="text-center">Giỏ hàng trống</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <a href="~/Product" class="btn-link"><i class="fa fa-angle-left"></i> Tiếp tục mua sắm</a>
+            </div>
+
+            <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                <div class="box mb30">
+                    <div class="box-head">
+                        <h3 class="head-title">Tóm tắt đơn hàng</h3>
+                    </div>
+                    <div class="box-body">
+                        <table class="table">
+                            <tbody>
+                                <tr>
+                                    <th>Thành tiền</th>
+                                    @* ĐÃ THÊM ID Ở ĐÂY *@
+                                    <td class="text-right"><span id="cart-total-summary">@total.ToString("N0")</span> VNĐ</td>
+                                </tr>
+                                <tr>
+                                    <th>Vận chuyển</th>
+                                    <td class="text-green text-right">Miễn phí</td>
+                                </tr>
+                                <tr style="font-weight:bold; font-size:1.2em;">
+                                    <th>Tổng cộng</th>
+                                    @* ĐÃ THÊM ID Ở ĐÂY *@
+                                    <td class="text-right text-danger"><span id="cart-total-all">@total.ToString("N0")</span> VNĐ</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        @if (Model != null && Model.Any())
+                        {
+                            <a asp-controller="Order" asp-action="Checkout" class="btn btn-primary btn-block">
+                                TIẾN HÀNH ĐẶT HÀNG
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="clearCartModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" id="modalContent">
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        // Hàm cập nhật số lượng
+        function updateCartItem(id, qty) {
+            if (qty <= 0) {
+                alert("Số lượng không hợp lệ");
+                return;
+            }
+            $.post('/Order/UpdateCartItem', { productID: id, quantity: qty }, function (res) {
+                if (res.code == 1) {
+                    $("#total-" + id).text(res.itemTotal);
+                    $("#cart-total-summary").text(res.cartTotal);
+                    $("#cart-total-all").text(res.cartTotal);
+                    // Cập nhật badge trên header nếu có
+                    $("#cart-count-header").text(res.cartCount);
+                } else {
+                    alert(res.message);
+                }
+            });
+        }
+
+        // Hàm xóa 1 sản phẩm (Fix lỗi thiếu dấu } ở đây)
+        function deleteCartItem(id, name) {
+            if (confirm('Bạn có chắc chắn muốn xóa sản phẩm "' + name + '" khỏi giỏ hàng?')) {
+                $.post('/Order/DeleteCartItem', { productID: id }, function (res) {
+                    if (res.code == 1) {
+                        location.reload();
+                    } else {
+                        alert(res.message);
+                    }
+                });
+            }
+        } // <--- Dấu này cực kỳ quan trọng
+
+        // Hàm hiển thị Modal xác nhận xóa sạch giỏ hàng
+        function confirmClearCart() {
+            $.get('/Order/ClearCart', function (data) {
+                $("#modalContent").html(data);
+                $("#clearCartModal").modal("show");
+            });
+        }
+
+        // Hàm thực hiện xóa (gọi từ nút Chấp nhận trong Modal)
+        function doClearCart() {
+            $.post('/Order/ClearCart', function (res) {
+                if (res.code == 1) {
+                    location.reload();
+                } else {
+                    alert("Không thể xóa giỏ hàng");
+                }
+            });
+        }
+
+        function handleClearCart(count) {
+            if (count <= 0) {
+                alert("Giỏ hàng của bạn đang trống, không có sản phẩm nào để xóa!");
+                return;
+            }
+            // Nếu có hàng thì mới gọi hàm mở Modal
+            confirmClearCart();
+        }
+    </script>
+}

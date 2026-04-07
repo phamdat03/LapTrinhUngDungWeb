@@ -1,0 +1,11 @@
+D:\SV22T1020565\SV22T1020565.Models\bin\Debug\net8.0\SV22T1020565.Models.deps.json
+D:\SV22T1020565\SV22T1020565.Models\bin\Debug\net8.0\SV22T1020565.Models.dll
+D:\SV22T1020565\SV22T1020565.Models\bin\Debug\net8.0\SV22T1020565.Models.pdb
+D:\SV22T1020565\SV22T1020565.Models\obj\Debug\net8.0\SV22T1020565.Models.GeneratedMSBuildEditorConfig.editorconfig
+D:\SV22T1020565\SV22T1020565.Models\obj\Debug\net8.0\SV22T1020565.Models.AssemblyInfoInputs.cache
+D:\SV22T1020565\SV22T1020565.Models\obj\Debug\net8.0\SV22T1020565.Models.AssemblyInfo.cs
+D:\SV22T1020565\SV22T1020565.Models\obj\Debug\net8.0\SV22T1020565.Models.csproj.CoreCompileInputs.cache
+D:\SV22T1020565\SV22T1020565.Models\obj\Debug\net8.0\SV22T1020565.Models.dll
+D:\SV22T1020565\SV22T1020565.Models\obj\Debug\net8.0\refint\SV22T1020565.Models.dll
+D:\SV22T1020565\SV22T1020565.Models\obj\Debug\net8.0\SV22T1020565.Models.pdb
+D:\SV22T1020565\SV22T1020565.Models\obj\Debug\net8.0\ref\SV22T1020565.Models.dll

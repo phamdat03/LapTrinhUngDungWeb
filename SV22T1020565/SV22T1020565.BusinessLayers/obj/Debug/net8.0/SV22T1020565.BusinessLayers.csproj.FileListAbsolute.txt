@@ -1,0 +1,17 @@
+D:\SV22T1020565\SV22T1020565.BusinessLayers\bin\Debug\net8.0\SV22T1020565.BusinessLayers.deps.json
+D:\SV22T1020565\SV22T1020565.BusinessLayers\bin\Debug\net8.0\SV22T1020565.BusinessLayers.dll
+D:\SV22T1020565\SV22T1020565.BusinessLayers\bin\Debug\net8.0\SV22T1020565.BusinessLayers.pdb
+D:\SV22T1020565\SV22T1020565.BusinessLayers\bin\Debug\net8.0\SV22T1020565.DataLayers.dll
+D:\SV22T1020565\SV22T1020565.BusinessLayers\bin\Debug\net8.0\SV22T1020565.Models.dll
+D:\SV22T1020565\SV22T1020565.BusinessLayers\bin\Debug\net8.0\SV22T1020565.DataLayers.pdb
+D:\SV22T1020565\SV22T1020565.BusinessLayers\bin\Debug\net8.0\SV22T1020565.Models.pdb
+D:\SV22T1020565\SV22T1020565.BusinessLayers\obj\Debug\net8.0\SV22T1020565.BusinessLayers.csproj.AssemblyReference.cache
+D:\SV22T1020565\SV22T1020565.BusinessLayers\obj\Debug\net8.0\SV22T1020565.BusinessLayers.GeneratedMSBuildEditorConfig.editorconfig
+D:\SV22T1020565\SV22T1020565.BusinessLayers\obj\Debug\net8.0\SV22T1020565.BusinessLayers.AssemblyInfoInputs.cache
+D:\SV22T1020565\SV22T1020565.BusinessLayers\obj\Debug\net8.0\SV22T1020565.BusinessLayers.AssemblyInfo.cs
+D:\SV22T1020565\SV22T1020565.BusinessLayers\obj\Debug\net8.0\SV22T1020565.BusinessLayers.csproj.CoreCompileInputs.cache
+D:\SV22T1020565\SV22T1020565.BusinessLayers\obj\Debug\net8.0\SV22T102.A89DAA2A.Up2Date
+D:\SV22T1020565\SV22T1020565.BusinessLayers\obj\Debug\net8.0\SV22T1020565.BusinessLayers.dll
+D:\SV22T1020565\SV22T1020565.BusinessLayers\obj\Debug\net8.0\refint\SV22T1020565.BusinessLayers.dll
+D:\SV22T1020565\SV22T1020565.BusinessLayers\obj\Debug\net8.0\SV22T1020565.BusinessLayers.pdb
+D:\SV22T1020565\SV22T1020565.BusinessLayers\obj\Debug\net8.0\ref\SV22T1020565.BusinessLayers.dll

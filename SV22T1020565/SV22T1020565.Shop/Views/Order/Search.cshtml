@@ -1,0 +1,128 @@
+﻿@model PagedResult<OrderViewInfo>
+@using SV22T1020565.Models.Sales
+
+@{
+    Layout = null;
+}
+
+<div class="order-history-container">
+    @if (Model == null || Model.DataItems == null || !Model.DataItems.Any())
+    {
+        <div class="alert alert-info text-center" style="margin: 60px 0; padding: 40px; border-radius: 12px; background-color: #e0fbf6; border: none;">
+            <i class="fa fa-shopping-cart" style="font-size: 48px; color: #40c4ff; margin-bottom: 15px;"></i>
+            <p style="font-size: 20px; margin: 0; color: #555;">Bạn chưa có đơn hàng nào trong danh sách này.</p>
+        </div>
+    }
+    else
+    {
+        @foreach (var item in Model.DataItems)
+        {
+            string statusName = item.Status.GetDescription();
+            string statusColor = item.Status switch
+            {
+                OrderStatusEnum.New => "#f39c12",
+                OrderStatusEnum.Accepted => "#3498db",
+                OrderStatusEnum.Shipping => "#9b59b6",
+                OrderStatusEnum.Completed => "#2ecc71",
+                OrderStatusEnum.Cancelled => "#e74c3c",
+                OrderStatusEnum.Rejected => "#7f8c8d",
+                _ => "#95a5a6"
+            };
+
+            <div class="card-order" style="background-color: white; padding: 20px; margin-bottom: 20px; border: 1px solid #eee; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.03);">
+
+                @* Phần đầu: Mã đơn và Trạng thái *@
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 15px; border-bottom: 1px solid #f5f5f5">
+                    <div>
+                        <h4 style="margin: 0; color: #333; font-weight: bold;">
+                            Đơn hàng <span class="text-primary">#@item.OrderID</span>
+                        </h4>
+                        <small style="color: #888; font-size: 13px;">
+                            <i class="fa fa-calendar"></i> Ngày đặt: @item.OrderTime.ToString("dd/MM/yyyy HH:mm")
+                        </small>
+                    </div>
+                    <span style="background-color: @statusColor; color: white; padding: 5px 12px; border-radius: 20px; font-size: 13px; font-weight: 500;">
+                        @statusName
+                    </span>
+                </div>
+
+                @* Phần thân: Thông tin giao hàng *@
+                <div style="padding: 15px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div>
+                        <p style="margin: 0 0 5px 0; font-size: 14px; color: #666;">
+                            <i class="fa fa-user" style="width: 20px;"></i> Người nhận: <strong>@item.CustomerName</strong>
+                        </p>
+                        <p style="margin: 0; font-size: 14px; color: #666;">
+                            <i class="fa fa-map-marker" style="width: 20px;"></i> Địa chỉ: @item.DeliveryAddress, @item.DeliveryProvince
+                        </p>
+                    </div>
+                    <div style="text-align: right;">
+                        <p style="margin: 0 0 5px 0; font-size: 14px; color: #666;">
+                            Nhân viên: <strong>@(string.IsNullOrEmpty(item.EmployeeName) ? "Hệ thống" : item.EmployeeName)</strong>
+                        </p>
+                        <p style="margin: 0; font-size: 14px; color: #666;">
+                            Vận chuyển: <strong>@(string.IsNullOrEmpty(item.ShipperName) ? "Đang xử lý..." : item.ShipperName)</strong>
+                        </p>
+                    </div>
+                </div>
+
+                @* Phần chân: Nút bấm *@
+                <div style="margin-top: 10px; display: flex; justify-content: flex-end; align-items: center; gap: 12px; border-top: 1px solid #f5f5f5; padding-top: 15px;">
+
+                    @* SỬA LẠI ĐƯỜNG DẪN Ở ĐÂY *@
+                    <a href="@Url.Action("Detail", "Order", new { id = item.OrderID })" class="btn btn-sm" style="background-color: #f8f9fa; border: 1px solid #ddd; color: #333; padding: 6px 15px; text-decoration: none; display: inline-block;">
+                        <i class="fa fa-search"></i> Xem chi tiết
+                    </a>
+
+                    @if (item.Status == OrderStatusEnum.New)
+                    {
+                        <button type="button" onclick="cancelOrder(@item.OrderID)" class="btn btn-sm btn-outline-danger" style="padding: 6px 15px;">
+                            <i class="fa fa-trash"></i> Hủy đơn hàng
+                        </button>
+                    }
+                </div>
+            </div>
+        }
+
+        @if (Model.PageCount > 1)
+        {
+            <div class="text-center" style="margin-top: 20px;">
+                <ul class="pagination pagination-sm" style="margin: 0; display: inline-flex;">
+                    @for (int p = 1; p <= Model.PageCount; p++)
+                    {
+                        <li class="page-item @(p == Model.Page ? "active" : "")">
+                            <a class="page-link" href="javascript:;" onclick="doSearch(@p)">@p</a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        }
+    }
+</div>
+
+<script>
+    function cancelOrder(id) {
+        if (confirm('Bạn có chắc chắn muốn yêu cầu hủy đơn hàng #' + id + '?')) {
+            $.ajax({
+                url: '@Url.Action("Cancel", "Order")/' + id,
+                type: 'POST',
+                success: function (res) {
+                    if (res.code == 1 || res.code == "1") {
+                        alert(res.message);
+                        if (typeof doSearch === "function") {
+                               
+    doSearch(@(Model?.Page ?? 1));
+                        } else {
+                            location.reload();
+                        }
+                    } else {
+                        alert(res.message || "Không thể hủy đơn hàng.");
+                    }
+                },
+                error: function () {
+                    alert("Có lỗi xảy ra. Vui lòng thử lại sau.");
+                }
+            });
+        }
+    }
+</script>

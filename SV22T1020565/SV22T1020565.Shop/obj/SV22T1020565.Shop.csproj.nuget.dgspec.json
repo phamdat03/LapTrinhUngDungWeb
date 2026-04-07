@@ -1,0 +1,308 @@
+{
+  "format": 1,
+  "restore": {
+    "D:\\SV22T1020565\\SV22T1020565.Shop\\SV22T1020565.Shop.csproj": {}
+  },
+  "projects": {
+    "D:\\SV22T1020565\\SV22T1020565.BusinessLayers\\SV22T1020565.BusinessLayers.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "D:\\SV22T1020565\\SV22T1020565.BusinessLayers\\SV22T1020565.BusinessLayers.csproj",
+        "projectName": "SV22T1020565.BusinessLayers",
+        "projectPath": "D:\\SV22T1020565\\SV22T1020565.BusinessLayers\\SV22T1020565.BusinessLayers.csproj",
+        "packagesPath": "C:\\Users\\Acer Aspire 7\\.nuget\\packages\\",
+        "outputPath": "D:\\SV22T1020565\\SV22T1020565.BusinessLayers\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\Acer Aspire 7\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "D:\\SV22T1020565\\SV22T1020565.DataLayers\\SV22T1020565.DataLayers.csproj": {
+                "projectPath": "D:\\SV22T1020565\\SV22T1020565.DataLayers\\SV22T1020565.DataLayers.csproj"
+              },
+              "D:\\SV22T1020565\\SV22T1020565.Models\\SV22T1020565.Models.csproj": {
+                "projectPath": "D:\\SV22T1020565\\SV22T1020565.Models\\SV22T1020565.Models.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.309/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "D:\\SV22T1020565\\SV22T1020565.DataLayers\\SV22T1020565.DataLayers.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "D:\\SV22T1020565\\SV22T1020565.DataLayers\\SV22T1020565.DataLayers.csproj",
+        "projectName": "SV22T1020565.DataLayers",
+        "projectPath": "D:\\SV22T1020565\\SV22T1020565.DataLayers\\SV22T1020565.DataLayers.csproj",
+        "packagesPath": "C:\\Users\\Acer Aspire 7\\.nuget\\packages\\",
+        "outputPath": "D:\\SV22T1020565\\SV22T1020565.DataLayers\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\Acer Aspire 7\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "D:\\SV22T1020565\\SV22T1020565.Models\\SV22T1020565.Models.csproj": {
+                "projectPath": "D:\\SV22T1020565\\SV22T1020565.Models\\SV22T1020565.Models.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "Dapper": {
+              "target": "Package",
+              "version": "[2.1.72, )"
+            },
+            "Microsoft.Data.SqlClient": {
+              "target": "Package",
+              "version": "[6.1.4, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.309/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "D:\\SV22T1020565\\SV22T1020565.Models\\SV22T1020565.Models.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "D:\\SV22T1020565\\SV22T1020565.Models\\SV22T1020565.Models.csproj",
+        "projectName": "SV22T1020565.Models",
+        "projectPath": "D:\\SV22T1020565\\SV22T1020565.Models\\SV22T1020565.Models.csproj",
+        "packagesPath": "C:\\Users\\Acer Aspire 7\\.nuget\\packages\\",
+        "outputPath": "D:\\SV22T1020565\\SV22T1020565.Models\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\Acer Aspire 7\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.309/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "D:\\SV22T1020565\\SV22T1020565.Shop\\SV22T1020565.Shop.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "D:\\SV22T1020565\\SV22T1020565.Shop\\SV22T1020565.Shop.csproj",
+        "projectName": "SV22T1020565.Shop",
+        "projectPath": "D:\\SV22T1020565\\SV22T1020565.Shop\\SV22T1020565.Shop.csproj",
+        "packagesPath": "C:\\Users\\Acer Aspire 7\\.nuget\\packages\\",
+        "outputPath": "D:\\SV22T1020565\\SV22T1020565.Shop\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\Acer Aspire 7\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "D:\\SV22T1020565\\SV22T1020565.BusinessLayers\\SV22T1020565.BusinessLayers.csproj": {
+                "projectPath": "D:\\SV22T1020565\\SV22T1020565.BusinessLayers\\SV22T1020565.BusinessLayers.csproj"
+              },
+              "D:\\SV22T1020565\\SV22T1020565.DataLayers\\SV22T1020565.DataLayers.csproj": {
+                "projectPath": "D:\\SV22T1020565\\SV22T1020565.DataLayers\\SV22T1020565.DataLayers.csproj"
+              },
+              "D:\\SV22T1020565\\SV22T1020565.Models\\SV22T1020565.Models.csproj": {
+                "projectPath": "D:\\SV22T1020565\\SV22T1020565.Models\\SV22T1020565.Models.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "Newtonsoft.Json": {
+              "target": "Package",
+              "version": "[13.0.4, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.AspNetCore.App": {
+              "privateAssets": "none"
+            },
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.309/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

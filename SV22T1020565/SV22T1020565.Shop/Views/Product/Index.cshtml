@@ -1,0 +1,116 @@
+﻿
+@{
+    ViewData["Title"] = "Sản phẩm";
+}
+<div class="content">
+    <div class="container">
+        <div>
+            <form id="frmSearchInput" action="~/Product/Search" method="get" class="row">
+                <input type="hidden" name="@nameof(Model.PageSize)" value="@Model.PageSize" />
+
+                <div class="select-option form-group col-lg-3 col-md-3 col-sm-5 col-xs-12 mb10">
+                    <select class="form-control" style="background-color: white" name="@nameof(Model.CategoryID)">
+                        <option value="0">-- Chọn loại hàng --</option>
+                        @* SỬA TẠI ĐÂY: Sử dụng SelectListHelper *@
+                        @foreach (var item in await SelectListHelper.Categories())
+                        {
+                            if (item.Value == Model.CategoryID.ToString())
+                            {
+                                <option value="@item.Value" selected>@item.Text</option>
+                            }
+                            else
+                            {
+                                <option value="@item.Value">@item.Text</option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <div class="col-sm-2">
+                    <input type="text" placeholder="Giá từ" class="form-control number-separator" name="@nameof(Model.MinPrice)" value="@Model.MinPrice">
+                </div>
+                <div class="col-sm-2">
+                    <input type="text" placeholder="đến" class="form-control number-separator" name="@nameof(Model.MaxPrice)" value="@Model.MaxPrice">
+                </div>
+
+                <div class="col-lg-3 col-md-3 col-sm-3 col-xs-12">
+                    <input name="@nameof(Model.SearchValue)" value="@Model.SearchValue" type="text" class="form-control" placeholder="Tìm kiếm...">
+                </div>
+
+                <div class="col-lg-2 col-md-2 col-sm-2 col-xs-12" style="height: 50px;">
+                    <button type="submit" class="btn btn-default" style="background-color: #008001; color: white">
+                        <i class="fa fa-search"></i> Tìm kiếm
+                    </button>
+                </div>
+            </form>
+
+            <div id="searchResult">
+                @* Kết quả Ajax sẽ được đổ vào đây *@
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        function doSearch(page) {
+            var searchCondition = $("#frmSearchInput").serializeArray();
+            searchCondition.push({ name: "page", value: page });
+
+            var action = $("#frmSearchInput").prop("action");
+            var method = $("#frmSearchInput").prop("method");
+
+            $.ajax({
+                url: action,
+                type: method,
+                data: searchCondition,
+                success: function (data) {
+                    $("#searchResult").html(data);
+                },
+                error: function() {
+                    alert("Lỗi khi tải dữ liệu sản phẩm.");
+                }
+            });
+        }
+
+        $(document).ready(function () {
+            // Load dữ liệu lần đầu
+            doSearch(@Model.Page);
+
+            // Bắt sự kiện submit form để tìm kiếm bằng Ajax
+            $("#frmSearchInput").submit(function (e) {
+                e.preventDefault();
+                doSearch(1);
+            });
+        });
+
+                // Hàm thêm vào giỏ hàng dùng chung cho tất cả sản phẩm
+                function addToCart(id) {
+            $.ajax({
+                url: '/Order/AddCartItem',
+                type: 'POST',
+                data: { productId: id, quantity: 1 },
+                success: function (res) {
+                    if (res.code == 1) {
+                        alert("Đã thêm vào giỏ hàng!");
+
+                        // Cập nhật số lượng dùng ID cho chính xác
+                        var headerBadge = $("#cart-count-header");
+                        if (headerBadge.length > 0) {
+                            headerBadge.text(res.cartCount);
+                            headerBadge.show(); // Hiển thị nếu trước đó đang ẩn (số lượng = 0)
+                        } else {
+                            // Trường hợp nếu Layout chưa render thẻ sup, reload là phương án an toàn
+                            location.reload();
+                        }
+                    } else {
+                        alert(res.message);
+                    }
+                },
+                error: function () {
+                    alert("Lỗi kết nối server khi thêm giỏ hàng.");
+                }
+            });
+        }
+    </script>
+}

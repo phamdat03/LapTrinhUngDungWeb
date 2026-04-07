@@ -1,0 +1,241 @@
+﻿@model OrderViewInfo
+@{
+    ViewBag.Title = "Chi tiết đơn hàng #" + Model.OrderID;
+    string productPhotoPath = "/images/products";
+    // 1. Xác định màu sắc dựa trên OrderStatusEnum
+    string statusColor = Model.Status switch
+    {
+        OrderStatusEnum.New => "#f39c12",       // Chờ duyệt (vàng)
+        OrderStatusEnum.Accepted => "#3498db",  // Đã duyệt (xanh dương)
+        OrderStatusEnum.Shipping => "#9b59b6",  // Đang giao (tím)
+        OrderStatusEnum.Completed => "#2ecc71", // Hoàn thành (xanh lá)
+        OrderStatusEnum.Cancelled => "#e74c3c", // Hủy (đỏ)
+        OrderStatusEnum.Rejected => "#7f8c8d",  // Từ chối (xám)
+        _ => "#95a5a6"
+    };
+
+    string statusName = Model.Status.GetDescription();
+
+    var details = ViewBag.Details as IEnumerable<SV22T1020565.Models.Sales.OrderDetailViewInfo>;
+}
+
+<div class="container detail-container">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <a href="~/Order" class="btn-back"><i class="fa fa-arrow-left"></i> Quay lại</a>
+
+        <div class="text-right">
+            <span class="status-badge" style="background-color: @statusColor; margin-bottom: 10px; display: inline-block;">
+                <i class="fa fa-circle"></i> @statusName
+            </span>
+        </div>
+    </div>
+
+    <div class="row">
+        @* CỘT TRÁI: THÔNG TIN CHUNG *@
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">Thông tin đơn hàng</div>
+                <div class="card-body">
+                    <div class="info-group">
+                        <span class="info-label">Mã đơn hàng</span>
+                        <span class="info-value">#@Model.OrderID</span>
+                    </div>
+                    <div class="info-group">
+                        <span class="info-label">Thời gian đặt</span>
+                        <span class="info-value">@Model.OrderTime.ToString("dd/MM/yyyy HH:mm:ss")</span>
+                    </div>
+                    <div class="info-group">
+                        <span class="info-label">Nhân viên phụ trách</span>
+                        <span class="info-value">@(string.IsNullOrEmpty(Model.EmployeeName) ? "Hệ thống tự động" : Model.EmployeeName)</span>
+                    </div>
+                    <hr />
+                    <div class="info-group">
+                        <span class="info-label">Người giao hàng</span>
+                        <span class="info-value text-primary">@(string.IsNullOrEmpty(Model.ShipperName) ? "Chưa có" : Model.ShipperName)</span>
+                    </div>
+                    <div class="info-group">
+                        <span class="info-label">Số điện thoại Shipper</span>
+                        <span class="info-value">@(string.IsNullOrEmpty(Model.ShipperPhone) ? "---" : Model.ShipperPhone)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @* CỘT PHẢI: CHI TIẾT KHÁCH HÀNG & SẢN PHẨM *@
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">Thông tin giao hàng</div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="info-group">
+                                <span class="info-label">Tên khách hàng</span>
+                                <span class="info-value">@Model.CustomerName</span>
+                            </div>
+                            <div class="info-group">
+                                <span class="info-label">Số điện thoại</span>
+                                <span class="info-value">@Model.CustomerPhone</span>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="info-group">
+                                <span class="info-label">Email</span>
+                                <span class="info-value">@Model.CustomerEmail</span>
+                            </div>
+                            <div class="info-group">
+                                <span class="info-label">Địa chỉ nhận</span>
+                                <span class="info-value">@Model.DeliveryAddress, @Model.DeliveryProvince</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">Sản phẩm trong đơn</div>
+                <div class="table-responsive">
+                    <table class="table table-hover table-details">
+                        <thead>
+                            <tr>
+                                <th class="text-center" width="50">#</th>
+                                <th class="text-center" width="80">Ảnh</th>
+                                <th>Tên sản phẩm</th>
+                                <th class="text-center">SL</th>
+                                <th class="text-right">Đơn giá</th>
+                                <th class="text-right">Thành tiền</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                                decimal totalAmount = 0;
+                            }
+                            @if (details != null && details.Any())
+                            {
+                                int stt = 1;
+                                foreach (var item in details)
+                                {
+                                    var subTotal = item.Quantity * item.SalePrice;
+                                    totalAmount += subTotal;
+                                    <tr>
+                                        <td class="text-center" style="vertical-align: middle;">@(stt++)</td>
+                                        <td class="text-center" style="vertical-align: middle;">
+                                            <div class="product-img-wrapper">
+                                                <a href="~/Product/Detail/@item.ProductID" style="flex-shrink: 0;">
+                                                    <img src="@productPhotoPath/@(string.IsNullOrEmpty(item.Photo) ? "demo.png" : item.Photo)"
+                                                         style="width: 50px; height: 50px; object-fit: cover; border: 1px solid #ddd;"
+                                                         alt="@item.ProductName"
+                                                         onerror="this.onerror=null;this.src='/images/products/demo.png';">
+                                                </a>
+                                            </div>
+                                        </td>
+                                        <td style="vertical-align: middle;">
+                                            <b>@item.ProductName</b><br />
+                                            <small class="text-muted">Đơn vị: @item.Unit</small>
+                                        </td>
+                                        <td class="text-center" style="vertical-align: middle;">@item.Quantity</td>
+                                        <td class="text-right" style="vertical-align: middle;">@item.SalePrice.ToString("N0") đ</td>
+                                        <td class="text-right" style="vertical-align: middle; font-weight: bold;">@subTotal.ToString("N0") đ</td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                        <tfoot style="background: #fdfdfd; font-weight: bold;">
+                            <tr>
+                                <td colspan="5" class="text-right" style="vertical-align: middle;">Tổng thanh toán:</td>
+                                <td class="text-right" style="color: #d9534f; font-size: 20px;">@totalAmount.ToString("N0") đ</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .detail-container {
+        margin-top: 20px;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .card {
+        background: #fff;
+        border-radius: 12px;
+        border: none;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        margin-bottom: 25px;
+        overflow: hidden;
+    }
+
+    .card-header {
+        background: #008001;
+        color: #fff !important;
+        padding: 15px 25px;
+        font-weight: bold;
+    }
+
+    .card-body {
+        padding: 25px;
+    }
+
+    .info-group {
+        margin-bottom: 12px;
+    }
+
+    .info-label {
+        color: #888;
+        font-size: 11px;
+        text-transform: uppercase;
+        display: block;
+    }
+
+    .info-value {
+        color: #333;
+        font-weight: 500;
+        font-size: 15px;
+    }
+
+    .status-badge {
+        padding: 5px 15px;
+        border-radius: 20px;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .btn-back {
+        background: #fff;
+        border: 1px solid #ddd;
+        color: #555;
+        padding: 8px 20px;
+        border-radius: 5px;
+        text-decoration: none;
+    }
+
+    .product-img-wrapper {
+        width: 60px;
+        height: 60px;
+        margin: 0 auto;
+        overflow: hidden;
+        border-radius: 8px;
+        border: 1px solid #eee;
+    }
+
+    .product-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .table-details thead {
+        background: #f8f9fa;
+    }
+
+    .table-details th {
+        color: #666;
+        font-size: 12px;
+        text-transform: uppercase;
+        border: none;
+        padding: 12px;
+    }
+</style>

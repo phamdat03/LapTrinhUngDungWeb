@@ -1,0 +1,256 @@
+﻿@model HomeResult
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+@* 1. SLIDER ĐẦU TRANG *@
+<div class="slider">
+    <div class="owl-carousel owl-one owl-theme">
+        <div class="item">
+            <div class="slider-img"><img src="~/images/slider_1.jpeg" alt=""></div>
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-5 col-md-8 col-sm-6 col-xs-12">
+                        <div class="slider-captions">
+                            <div class="brand-img"><img src="~/images/logo_1.png" alt=""></div>
+                            <h1 class="slider-title" style="color:white">Iphone 16 <span>Pro Max</span></h1>
+                            <p class="hidden-xs" style="color:white">Màn hình Super Retina XDR OLED 6.9 inch | A18 Pro | Camera Ultra Wide 48MP.</p>
+                            <p class="slider-price" style="color:white">30.990.000 đ</p>
+                            <a href="~/Product" class="btn btn-primary btn-lg hidden-xs">Mua ngay</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="item">
+            <div class="slider-img"><img src="~/images/slider_2.jpeg" alt=""></div>
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-5 col-md-8 col-sm-6 col-xs-12">
+                        <div class="slider-captions">
+                            <div class="brand-img"><img src="~/images/logo_2.png" alt=""></div>
+                            <h1 class="slider-title" style="color:white">Odyssey Neo G9</h1>
+                            <p class="hidden-xs" style="color:white">4K UHD Curved Gaming Monitor | 240Hz, 1ms, Mini LED Display.</p>
+                            <p class="slider-price" style="color:white">61.589.000 đ</p>
+                            <a href="~/Product" class="btn btn-primary btn-lg hidden-xs">Mua ngay</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="item">
+            <div class="slider-img"><img src="images/slider_3.jpeg" alt=""></div>
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-5 col-md-8 col-sm-6 col-xs-12">
+                        <div class="slider-captions">
+                            <div class="brand-img">
+                                <img src="images/logo_3.png" alt="">
+                            </div>
+                            <h1 class="slider-title" style="color:white">Panorama Gaming PC Desktop  </h1>
+                            <p class="hidden-xs" style="color:white">
+                                NVD GeForce RTX 5080 | Intel 24-Core i9-14900KF Processor
+                                <br> | 32GB DDR5 RAM, 1TB Gen4 NVMe SSD, WiFi 6E, HDMI, Windows 11 Pro
+                            </p>
+                            <p class="slider-price" style="color:white">115.980.000</p>
+                            <a href="~/Product" class="btn btn-primary btn-lg hidden-xs">Mua ngay</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@* 2. SẢN PHẨM MỚI NHẤT (Hiển thị dạng lưới) *@
+<div class="container" style="margin-top: 70px;">
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="box">
+                <div class="box-head">
+                    <h3 class="head-title">Sản phẩm mới nhất</h3>
+                </div>
+                <div class="box-body">
+                    <div class="row">
+                        @foreach (var item in Model.DataLatest)
+                        {
+                            <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
+                                <div class="product-block">
+                                    <div class="product-img">
+                                        <a href="~/Product/Detail/@item.ProductID">
+                                            <img src="/images/products/@(string.IsNullOrEmpty(item.Photo) ? "demo.png" : item.Photo)"
+                                                 style="width: 200px; height: 200px; object-fit: cover;"
+                                                 onerror="this.onerror=null; this.src='/images/products/demo.png';">
+                                        </a>
+                                    </div>
+                                    <div class="product-content">
+                                        <h5 style="min-height: 42px;"><a href="~/Product/Detail/@item.ProductID" class="product-title">@item.ProductName</a></h5>
+                                        <div class="product-meta">
+                                            <p class="product-price" style="color: #d9534f; font-weight: bold;">@string.Format("{0:N0}", item.Price) đ</p>
+                                        </div>
+                                        <div class="shopping-btn">
+                                            
+                                            <a href="javascript:void(0);" onclick="addToCart(@item.ProductID)"
+                                               class="btn btn-default btn-sm" style="background-color:#008001; color: white;">
+                                                Thêm <i class="fa fa-shopping-cart"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* 3. SẢN PHẨM BÁN CHẠY NHẤT (Dạng Carousel trượt) *@
+<div class="container">
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="box">
+                <div class="box-head">
+                    <h3 class="head-title">Sản phẩm bán chạy nhất</h3>
+                </div>
+                <div class="box-body">
+                    <div class="owl-carousel owl-two owl-theme">
+                        @foreach (var item in Model.DataBest)
+                        {
+                            <div class="item">
+                                <div class="product-block" style="margin: 10px;">
+                                    <div class="product-img">
+                                        <a href="~/Product/Detail/@item.ProductID">
+                                            <img src="/images/products/@(string.IsNullOrEmpty(item.Photo) ? "demo.png" : item.Photo)"
+                                                 style="height: 200px; width: 100%; object-fit: cover;"
+                                                 onerror="this.onerror=null; this.src='/images/products/demo.png';">
+                                        </a>
+                                    </div>
+                                    <div class="product-content">
+                                        <h5 style="min-height: 42px;"><a href="~/Product/Detail/@item.ProductID" class="product-title">@item.ProductName</a></h5>
+                                        <div class="product-meta">
+                                            <p class="product-price" style="color: #d9534f; font-weight: bold;">@string.Format("{0:N0}", item.Price) đ</p>
+                                        </div>
+                                        <a href="javascript:void(0);" onclick="addToCart(@item.ProductID)"
+                                           class="btn btn-default btn-sm" style="background-color:#008001; color: white;">
+                                            Thêm <i class="fa fa-shopping-cart"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* 4. SẢN PHẨM NỔI BẬT (Dạng lưới phía dưới) *@
+<div class="container" style="margin-bottom: 50px;">
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <div class="box">
+                <div class="box-head">
+                    <h3 class="head-title">Sản phẩm nổi bật</h3>
+                </div>
+                <div class="box-body">
+                    <div class="row">
+                        @foreach (var item in Model.DataFeatured)
+                        {
+                            <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
+                                <div class="product-block">
+                                    <div class="product-img">
+                                        <a href="~/Product/Detail/@item.ProductID">
+                                            <img src="/images/products/@(string.IsNullOrEmpty(item.Photo) ? "demo.png" : item.Photo)"
+                                                 style="width: 200px; height: 200px; object-fit: cover;"
+                                                 onerror="this.onerror=null; this.src='/images/products/demo.png';">
+                                        </a>
+                                    </div>
+                                    <div class="product-content">
+                                        <h5 style="min-height: 42px;"><a href="~/Product/Detail/@item.ProductID" class="product-title">@item.ProductName</a></h5>
+                                        <div class="product-meta">
+                                            <p class="product-price" style="color: #d9534f; font-weight: bold;">@string.Format("{0:N0}", item.Price) đ</p>
+                                        </div>
+                                        <div class="shopping-btn">
+                                            <a href="javascript:void(0);" onclick="addToCart(@item.ProductID)"
+                                               class="btn btn-default btn-sm" style="background-color:#008001; color: white;">
+                                                Thêm <i class="fa fa-shopping-cart"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        function doSearch(page) {
+            var searchCondition = $("#frmSearchInput").serializeArray();
+            searchCondition.push({ name: "page", value: page });
+
+            var action = $("#frmSearchInput").prop("action");
+            var method = $("#frmSearchInput").prop("method");
+
+            $.ajax({
+                url: action,
+                type: method,
+                data: searchCondition,
+                success: function (data) {
+                    $("#searchResult").html(data);
+                },
+                error: function() {
+                    alert("Lỗi khi tải dữ liệu sản phẩm.");
+                }
+            });
+        }
+
+        $(document).ready(function () {
+            // Load dữ liệu lần đầu
+            doSearch(@Model.Page);
+
+            // Bắt sự kiện submit form để tìm kiếm bằng Ajax
+            $("#frmSearchInput").submit(function (e) {
+                e.preventDefault();
+                doSearch(1);
+            });
+        });
+
+                // Hàm thêm vào giỏ hàng dùng chung cho tất cả sản phẩm
+                function addToCart(id) {
+            $.ajax({
+                url: '/Order/AddCartItem',
+                type: 'POST',
+                data: { productId: id, quantity: 1 },
+                success: function (res) {
+                    if (res.code == 1) {
+                        alert("Đã thêm vào giỏ hàng!");
+
+                        // Cập nhật số lượng dùng ID cho chính xác
+                        var headerBadge = $("#cart-count-header");
+                        if (headerBadge.length > 0) {
+                            headerBadge.text(res.cartCount);
+                            headerBadge.show(); // Hiển thị nếu trước đó đang ẩn (số lượng = 0)
+                        } else {
+                            // Trường hợp nếu Layout chưa render thẻ sup, reload là phương án an toàn
+                            location.reload();
+                        }
+                    } else {
+                        alert(res.message);
+                    }
+                },
+                error: function () {
+                    alert("Lỗi kết nối server khi thêm giỏ hàng.");
+                }
+            });
+        }
+    </script>
+}

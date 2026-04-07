@@ -1,0 +1,79 @@
+﻿
+@{
+    ViewData["Title"] = "Đơn hàng của tôi";
+}
+
+<div class="content">
+    <div class="container">
+        <div>
+            <form id="frmSearchInput" action="~/Order/Search" method="get" class="row mb10">
+                <input type="hidden" name="@nameof(Model.PageSize)" value="@Model.PageSize" />
+
+                <div class="select-option form-group col-lg-2 col-md-2 col-sm-2 col-xs-12" style="padding: 0">
+                    @* Sử dụng SelectListHelper.OrderStatus() để đổ dữ liệu vào dropdown.
+                        Thuộc tính asp-items sẽ tự động xử lý việc chọn (selected) dựa trên Model.Status.
+                    *@
+                    <select class="form-control"
+                            style="background-color: white"
+                            name="@nameof(Model.Status)"
+                            asp-items="@SelectListHelper.OrderStatus()">
+                    </select>
+                </div>
+
+                <div class="col-lg-8 col-md-8 col-sm-8 col-xs-12">
+                    <input name="@nameof(Model.SearchValue)" value="@Model.SearchValue" type="text" class="form-control" placeholder="Tìm kiếm...">
+                </div>
+
+                <div class="col-lg-2 col-md-2 col-sm-2 col-xs-12">
+                    <button type="Submit" class="btn btn-default" style="width: 100%; background-color:#008001">
+                        <i class="fa fa-search"></i> Tìm kiếm
+                    </button>
+                </div>
+            </form>
+        </div>
+        <div id="searchOutput">
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        function doSearch(page) {
+            // Hiển thị loading (tùy chọn) để người dùng biết đang tải
+            $("#searchOutput").html('<div class="text-center"><i class="fa fa-spinner fa-spin"></i> Đang tải dữ liệu...</div>');
+
+            var searchCondition = $("#frmSearchInput").serializeArray();
+            searchCondition.push({ name: "Page", value: page });
+
+            $.ajax({
+                url: "@Url.Action("Search", "Order")",
+                type: "GET",
+                data: searchCondition,
+                success: function (data) {
+                    $("#searchOutput").html(data);
+                },
+                error: function (xhr, status, error) {
+                    console.error("Chi tiết lỗi:", xhr.responseText); // Xem lỗi thật sự ở Console
+                    $("#searchOutput").html('<div class="alert alert-danger">Lỗi: ' + error + '</div>');
+                }
+            });
+        }
+
+        $(document).ready(function () {
+            // Sử dụng giá trị mặc định nếu Model.Page không tồn tại
+                    // Sửa thành:
+            var initialPage = parseInt('@(Model?.Page ?? 1)');
+            doSearch(initialPage);
+
+            $("#frmSearchInput").submit(function (e) {
+                e.preventDefault();
+                doSearch(1);
+            });
+
+            // Tự động tìm khi thay đổi Status
+            $("select[name='Status']").change(function() {
+                doSearch(1);
+            });
+        });
+    </script>
+}

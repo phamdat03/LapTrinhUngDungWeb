@@ -1,0 +1,11 @@
+D:\SV22T1020565\SV22T1020565.DomainModels\bin\Debug\net8.0\SV22T1020565.DomainModels.deps.json
+D:\SV22T1020565\SV22T1020565.DomainModels\bin\Debug\net8.0\SV22T1020565.DomainModels.dll
+D:\SV22T1020565\SV22T1020565.DomainModels\bin\Debug\net8.0\SV22T1020565.DomainModels.pdb
+D:\SV22T1020565\SV22T1020565.DomainModels\obj\Debug\net8.0\SV22T1020565.DomainModels.GeneratedMSBuildEditorConfig.editorconfig
+D:\SV22T1020565\SV22T1020565.DomainModels\obj\Debug\net8.0\SV22T1020565.DomainModels.AssemblyInfoInputs.cache
+D:\SV22T1020565\SV22T1020565.DomainModels\obj\Debug\net8.0\SV22T1020565.DomainModels.AssemblyInfo.cs
+D:\SV22T1020565\SV22T1020565.DomainModels\obj\Debug\net8.0\SV22T1020565.DomainModels.csproj.CoreCompileInputs.cache
+D:\SV22T1020565\SV22T1020565.DomainModels\obj\Debug\net8.0\SV22T1020565.DomainModels.dll
+D:\SV22T1020565\SV22T1020565.DomainModels\obj\Debug\net8.0\refint\SV22T1020565.DomainModels.dll
+D:\SV22T1020565\SV22T1020565.DomainModels\obj\Debug\net8.0\SV22T1020565.DomainModels.pdb
+D:\SV22T1020565\SV22T1020565.DomainModels\obj\Debug\net8.0\ref\SV22T1020565.DomainModels.dll

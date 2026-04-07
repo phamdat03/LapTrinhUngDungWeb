@@ -1,0 +1,80 @@
+﻿@model IEnumerable<SV22T1020565.Models.Catalog.ProductAttribute>
+@{
+    Layout = null;
+}
+
+<div class="row justify-content-center">
+    <div class="col-12">
+        @* Đổi card-success card-outline thành card trắng tiêu chuẩn để tùy chỉnh viền *@
+        <div class="card shadow-sm mt-4">
+            <div class="card-header bg-white py-3">
+                <div class="row align-items-center">
+                    <div class="col">
+                        @* Chuyển text-success thành text-dark (Màu đen) *@
+                        <h6 id="attributes" class="mb-0 fw-bold text-dark">
+                            <i class="bi bi-list-check me-2 text-dark"></i>
+                            Thuộc tính mặt hàng
+                        </h6>
+                    </div>
+                    <div class="col text-end">
+                        <a class="btn btn-sm btn-primary px-3" href="~/Product/CreateAttributes/@ViewBag.ProductID?method=add">
+                            <i class="bi bi-plus-circle me-1"></i>
+                            Thêm thuộc tính
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover mb-0" style="border-top: 3px solid #0d6efd;">
+                        <thead class="bg-light">
+                            <tr>
+                                <th class="align-middle text-secondary small fw-bold">TÊN THUỘC TÍNH</th>
+                                <th class="align-middle text-secondary small fw-bold">GIÁ TRỊ</th>
+                                <th style="width:120px" class="text-center align-middle text-secondary small fw-bold">THỨ TỰ</th>
+                                <th style="width:120px" class="text-center align-middle text-secondary small fw-bold">THAO TÁC</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model != null && Model.Any())
+                            {
+                                foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td class="fw-bold align-middle text-secondary">@item.AttributeName</td>
+                                        <td class="align-middle">@item.AttributeValue</td>
+                                        <td class="text-center align-middle">@item.DisplayOrder</td>
+                                        <td class="text-center text-nowrap align-middle">
+                                            <a class="btn btn-sm btn-outline-primary border-0"
+                                               title="Sửa thuộc tính"
+                                               href="~/Product/CreateAttributes/@item.ProductID?method=edit&attributeId=@item.AttributeID">
+                                                <i class="bi bi-pencil"></i>
+                                            </a>
+
+                                            <a class="btn btn-sm btn-outline-danger border-0"
+                                               title="Xóa thuộc tính"
+                                               href="~/Product/CreateAttributes/@item.ProductID?method=delete&attributeId=@item.AttributeID"
+                                               onclick="return confirm('Bạn có chắc chắn muốn xóa thuộc tính này?')">
+                                                <i class="bi bi-trash"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="4" class="text-center text-muted py-5">
+                                        <i class="bi bi-info-circle text-secondary d-block fs-1 mb-2" style="opacity: 0.5;"></i>
+                                        Mặt hàng này chưa có thuộc tính nào.
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
